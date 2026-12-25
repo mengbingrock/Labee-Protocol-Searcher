@@ -563,13 +563,13 @@ Latest measured result (2026-09-18):
 <summary>View the detailed daily reliability record</summary>
 
 <!-- HEALTH:BEGIN -->
-_Measured automatically by [`scripts/health-check.mjs`](scripts/health-check.mjs), re-run daily by [the health workflow](.github/workflows/health.yml). Last run: **2026-12-24T12:40Z** · probe query `PCR purification` (`EcoRI` for REBASE; `PCR` for Morimoto Lab)._
+_Measured automatically by [`scripts/health-check.mjs`](scripts/health-check.mjs), re-run daily by [the health workflow](.github/workflows/health.yml). Last run: **2026-12-25T12:28Z** · probe query `PCR purification` (`EcoRI` for REBASE; `PCR` for Morimoto Lab)._
 
 The scheduled run searches every declared protocol journal and vendor, then calls `fetch` for each source's top result. It additionally fetches every unique journal DOI returned by the sweep. Publisher search uses the AWS Browserless deployment first, except protocols.io uses its native API when configured and Morimoto Lab searches its public PDF catalog; this report shows when a scholarly or web database had to answer instead.
 
 ❌ **1 backend not answering:** `semanticscholar`. The chains fall through, so search still works as long as one provider per chain is up.
 
-⚠️ **Grade drift — re-check `fetchability` in `src/vendors.ts`:** `protocols-io` (graded `full` but the site refused the request); `sigma-aldrich` (graded `none` but the page extracted fine); `emd-millipore` (graded `none` but the page extracted fine).
+⚠️ **Grade drift — re-check `fetchability` in `src/vendors.ts`:** `sigma-aldrich` (graded `none` but the page extracted fine); `emd-millipore` (graded `none` but the page extracted fine).
 
 **Backends**
 
@@ -587,13 +587,13 @@ The scheduled run searches every declared protocol journal and vendor, then call
 
 | Source | Search route | Declared `fetch` | Search hits | Top result `fetch` |
 | --- | --- | --- | --- | --- |
-| `protocols-io` | ⚠️ fallback · `brave` | ✅ full | ✅ 2 | ❌ `not-fetchable` · technical retrieval failure |
+| `protocols-io` | ✅ AWS Browserless | ✅ full | ✅ 3 | ✅ `display-only-full-text` |
 | `jove` | ✅ AWS Browserless | ⚠️ partial | ✅ 3 | ✅ `display-only-full-text` |
-| `nature-protocols` | ⚠️ fallback · `europepmc+openalex+pubmed` | ⚠️ partial | ✅ 8 | ✅ `ok` · Europe PMC |
+| `nature-protocols` | ⚠️ fallback · `crossref+europepmc+openalex+pubmed` | ⚠️ partial | ✅ 11 | ⚠️ `abstract-only` · no public full text · Europe PMC abstract |
 | `morimoto-lab` | ✅ Morimoto Lab PDF catalog | ✅ full | ✅ 3 | ✅ `ok` · pdf extraction |
-| `star-protocols` | ⚠️ fallback · `crossref+europepmc+openalex+pubmed` | ✅ full | ✅ 11 | ✅ `ok` · Europe PMC |
+| `star-protocols` | ⚠️ fallback · `europepmc+openalex+pubmed` | ✅ full | ✅ 8 | ✅ `ok` · Europe PMC |
 | `bio-protocol` | ✅ AWS Browserless | ✅ full | ✅ 2 | ✅ `ok` |
-| `current-protocols` | ⚠️ fallback · `crossref+europepmc+openalex+pubmed` | ⚠️ partial | ✅ 10 | ⚠️ `abstract-only` · no public full text · Europe PMC abstract |
+| `current-protocols` | ⚠️ fallback · `crossref+europepmc+openalex+pubmed` | ⚠️ partial | ✅ 11 | ⚠️ `abstract-only` · no public full text · Europe PMC abstract |
 | `thermofisher` | ✅ AWS Browserless | ✅ full | ✅ 3 | ✅ `ok` · html extraction |
 | `qiagen` | ✅ AWS Browserless | ✅ full | ✅ 3 | ✅ `display-only-full-text` |
 | `neb` | ✅ AWS Browserless | ✅ full | ✅ 3 | ✅ `display-only-full-text` |
@@ -605,7 +605,7 @@ The scheduled run searches every declared protocol journal and vendor, then call
 | `idt` | ✅ AWS Browserless | ✅ full | ✅ 3 | ✅ `display-only-full-text` |
 | `rebase` | — REBASE flat file | ✅ full | ❌ fetch failed | — not probed |
 
-**Per-DOI retrieval:** 17/30 returned full text in this run. Not persisted: the result depends on the network the probe ran from, so it is reported, not published as a fact.
+**Per-DOI retrieval:** 14/31 returned full text in this run. Not persisted: the result depends on the network the probe ran from, so it is reported, not published as a fact.
 
 _A `partial` source showing `abstract-only`, `no-open-fulltext` or `may-not-fetch` is behaving as graded, not failing. Every ❌ above is a second failed attempt — probes retry once before being recorded as down._
 
@@ -613,6 +613,7 @@ _A `partial` source showing `abstract-only`, `no-open-fulltext` or `may-not-fetc
 
 | Date | Backends up | Publisher search | Sources with hits | Top result `fetch` ok | Down | Drift |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | ⚠️ 5/6 | ⚠️ 11/16 | ⚠️ 16/17 | ⚠️ 14/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore` |
 | 2026-12-24 | ⚠️ 5/6 | ⚠️ 10/16 | ⚠️ 16/17 | ⚠️ 14/17 | `semanticscholar` | `protocols-io`, `sigma-aldrich`, `emd-millipore` |
 | 2026-12-23 | ⚠️ 4/6 | ⚠️ 11/16 | ⚠️ 16/17 | ⚠️ 14/17 | `openalex`, `semanticscholar` | `sigma-aldrich`, `emd-millipore` |
 | 2026-12-22 | ⚠️ 5/6 | ⚠️ 12/16 | ⚠️ 16/17 | ⚠️ 14/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore` |
@@ -642,7 +643,6 @@ _A `partial` source showing `abstract-only`, `no-open-fulltext` or `may-not-fetc
 | 2026-11-26 | ⚠️ 5/6 | ⚠️ 12/16 | ⚠️ 16/17 | ⚠️ 13/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore`, `takarabio` |
 | 2026-11-24 | ⚠️ 5/6 | ⚠️ 11/16 | ⚠️ 16/17 | ⚠️ 13/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore`, `takarabio` |
 | 2026-11-23 | ⚠️ 5/6 | ⚠️ 12/16 | ⚠️ 16/17 | ⚠️ 12/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore`, `takarabio` |
-| 2026-11-22 | ⚠️ 5/6 | ⚠️ 12/16 | ⚠️ 16/17 | ⚠️ 12/17 | `semanticscholar` | `sigma-aldrich`, `emd-millipore`, `takarabio` |
 
 _One row per day, most recent first, last 30 days. Every run — including extra same-day ones — is kept in [`health-history.jsonl`](health-history.jsonl), which is where to look for a longer trend._
 <!-- HEALTH:END -->
